@@ -1,16 +1,16 @@
 {
-  "versionCode": 35,
-  "versionName": "5.1",
+  "versionCode": 36,
+  "versionName": "5.2",
   "apkUrls": [
-    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v51.apk.b64.parte01",
-    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v51.apk.b64.parte02",
-    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v51.apk.b64.parte03",
-    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v51.apk.b64.parte04",
-    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v51.apk.b64.parte05",
-    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v51.apk.b64.parte06",
-    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v51.apk.b64.parte07",
-    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v51.apk.b64.parte08",
-    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v51.apk.b64.parte09"
+    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v52.apk.b64.parte01",
+    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v52.apk.b64.parte02",
+    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v52.apk.b64.parte03",
+    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v52.apk.b64.parte04",
+    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v52.apk.b64.parte05",
+    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v52.apk.b64.parte06",
+    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v52.apk.b64.parte07",
+    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v52.apk.b64.parte08",
+    "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km-v52.apk.b64.parte09"
   ],
-  "sha256": "3607f619022d1330c77dd00710cc73c84128c3e7be8992aa262701db7f900407"
+  "sha256": "bbbd380da8aa21c9b128c528cf8960f82a1791c67ed1fd71c41f94aed9a7872b"
 }
