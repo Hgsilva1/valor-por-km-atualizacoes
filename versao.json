@@ -1,6 +1,6 @@
 {
-  "versionCode": 19,
-  "versionName": "3.5",
+  "versionCode": 20,
+  "versionName": "3.6",
   "apkUrls": [
     "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km.apk.b64.parte01",
     "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km.apk.b64.parte02",
@@ -12,5 +12,5 @@
     "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km.apk.b64.parte08",
     "https://raw.githubusercontent.com/Hgsilva1/valor-por-km-atualizacoes/main/valor-por-km.apk.b64.parte09"
   ],
-  "sha256": "19baa6b439b21d58679fcb5ac8b3a1578f297e5709ba222cc247fc8e1d67cf64"
+  "sha256": "08ea88ab75b0c0a76b378fcc207ad9212ce64e49780a02af47513458a6218781"
 }
