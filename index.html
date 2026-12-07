@@ -1,29 +1,399 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KmCerto — saiba quanto a corrida paga por km</title>
-<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f7f5;color:#14201a}header{background:linear-gradient(135deg,#0b5e34,#128a43);color:#fff;padding:36px 20px;text-align:center}.logo{display:inline-block;background:#fff;color:#0b5e34;font-weight:800;font-size:34px;border-radius:18px;padding:14px 20px}h1{font-size:42px;margin:14px 0 6px}main{max-width:560px;margin:auto;padding:22px}.card{background:#fff;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 2px 10px #0001}.btn{display:block;text-align:center;background:#128a43;color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:17px;border-radius:14px;margin:14px 0;border:0;width:100%}.btn2{background:#25d366}.aviso{background:#fff8e1;border:1px solid #f0d48a}li{margin:9px 0;line-height:1.45}footer{text-align:center;color:#5a6b60;padding:24px}</style></head>
-<body><header><div class="logo">KC</div><h1>KmCerto</h1><p>Saiba na hora quanto a corrida paga por quilômetro.</p></header>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KmCerto — veja quanto a corrida paga por km</title>
+<meta name="description" content="O KmCerto mostra na hora quanto a corrida ou entrega paga por quilômetro. Teste grátis por 3 dias e decida melhor antes de aceitar.">
+<meta property="og:title" content="KmCerto — a corrida paga bem?">
+<meta property="og:description" content="Veja o R$/km na tela em segundos. Teste grátis por 3 dias.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#073d24">
+<style>
+:root{
+  --verde:#0b7a3e;--verde2:#12a150;--escuro:#062e1c;--tinta:#10231a;
+  --muted:#5d7165;--fundo:#f3f7f4;--linha:#dce8df;--amarelo:#ffb020;
+  --laranja:#f97316;--vermelho:#dc2626;--branco:#fff;
+  --sombra:0 18px 45px rgba(6,46,28,.14);--raio:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--fundo);color:var(--tinta);line-height:1.5}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 36px);margin:auto}
+.topo{position:absolute;inset:0 0 auto;z-index:5;color:#fff}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.marca{display:flex;align-items:center;gap:12px;font-weight:900;font-size:24px;letter-spacing:-.04em}
+.logo{width:48px;height:48px;border-radius:15px;background:#fff;color:var(--verde);display:grid;place-items:center;font-size:22px;box-shadow:0 10px 25px rgba(0,0,0,.18)}
+.topo a.download-topo{text-decoration:none;font-weight:800;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:10px 16px;border-radius:999px;backdrop-filter:blur(8px)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 15%,rgba(255,176,32,.32),transparent 28%),radial-gradient(circle at 10% 90%,rgba(18,161,80,.5),transparent 34%),linear-gradient(135deg,#052d1b 0%,#075c31 58%,#0b7a3e 100%);color:#fff;padding:118px 0 72px}
+.hero:before{content:"";position:absolute;inset:auto -10% -120px;height:230px;background:rgba(255,255,255,.07);transform:rotate(-4deg);border-radius:50%}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}
+.selo{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 13px;font-weight:800;font-size:14px}
+.selo i{width:9px;height:9px;border-radius:50%;background:#35e07a;box-shadow:0 0 0 5px rgba(53,224,122,.18)}
+h1{font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-.055em;margin:22px 0 18px;max-width:680px}
+h1 .destaque{color:#ffd166}
+.hero p.lead{font-size:clamp(19px,2.4vw,24px);line-height:1.45;color:#e5f4ea;max-width:650px;margin:0}
+.acoes{display:flex;flex-wrap:wrap;gap:13px;margin:30px 0 18px}
+.btn{appearance:none;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:17px;border-radius:16px;padding:16px 22px;transition:.18s transform,.18s box-shadow,.18s background}
+.btn:hover{transform:translateY(-2px)}
+.btn-principal{background:#ffd166;color:#17300f;box-shadow:0 14px 30px rgba(0,0,0,.22)}
+.btn-whats{background:#25d366;color:#06351d;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.btn-claro{background:#fff;color:var(--escuro)}
+.btn:disabled{opacity:.72;cursor:wait;transform:none}
+.micro{display:flex;flex-wrap:wrap;gap:9px 18px;color:#d9eee1;font-size:14px;font-weight:700}
+.micro span:before{content:"✓";color:#62e89a;margin-right:7px;font-weight:900}
+.telefone{justify-self:center;width:min(350px,92vw);background:#101b15;border:10px solid #101b15;border-radius:42px;box-shadow:0 35px 80px rgba(0,0,0,.38);transform:rotate(2deg)}
+.tela{background:linear-gradient(180deg,#f8fbf8,#eaf3ed);border-radius:32px;overflow:hidden;min-height:590px;padding:24px 20px}
+.tela-topo{display:flex;justify-content:space-between;align-items:center;color:#718078;font-size:13px;font-weight:800;margin-bottom:22px}
+.oferta{background:#fff;border-radius:24px;padding:22px;box-shadow:0 12px 30px rgba(16,35,26,.10)}
+.oferta .app{font-weight:900;color:#52665a;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.oferta .valor{font-size:42px;font-weight:950;letter-spacing:-.05em;margin:8px 0 2px}
+.oferta .dist{color:var(--muted);font-weight:750}
+.rota{height:8px;background:#e2eee5;border-radius:99px;margin:22px 0;position:relative}
+.rota:before,.rota:after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translateY(-50%)}
+.rota:before{left:0;background:var(--verde2)}
+.rota:after{right:0;background:var(--amarelo)}
+.overlay{margin:22px auto 4px;width:fit-content;background:#0b7a3e;color:#fff;border-radius:20px;padding:15px 22px;text-align:center;box-shadow:0 18px 35px rgba(11,122,62,.35)}
+.overlay small{display:block;font-weight:800;opacity:.86}
+.overlay strong{font-size:36px;line-height:1;letter-spacing:-.04em}
+.legenda-cores{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:22px;text-align:center;font-size:12px;font-weight:850}
+.legenda-cores span{background:#fff;border-radius:13px;padding:10px 4px}
+.ponto{display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 5px}
+section{padding:72px 0}
+.titulo{max-width:760px;margin-bottom:34px}
+.titulo.centro{margin-inline:auto;text-align:center}
+.kicker{color:var(--verde);font-weight:950;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+h2{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.045em;margin:10px 0 12px}
+.titulo p{font-size:19px;color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:28px;box-shadow:0 8px 28px rgba(6,46,28,.06)}
+.icone{width:54px;height:54px;border-radius:17px;background:#e7f6ec;color:var(--verde);display:grid;place-items:center;font-size:27px;font-weight:950;margin-bottom:18px}
+.card h3{font-size:22px;letter-spacing:-.025em;margin:0 0 8px}
+.card p{color:var(--muted);margin:0;font-size:16.5px}
+.decisao{background:#fff}
+.cores{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cor{border-radius:26px;padding:28px;color:#fff;min-height:205px;display:flex;flex-direction:column;justify-content:space-between}
+.cor.verde{background:linear-gradient(145deg,#0b7a3e,#12a150)}
+.cor.laranja{background:linear-gradient(145deg,#ea580c,#fb923c)}
+.cor.vermelho{background:linear-gradient(145deg,#b91c1c,#ef4444)}
+.cor .faixa{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;opacity:.9}
+.cor .numero{font-size:42px;font-weight:950;letter-spacing:-.05em;line-height:1;margin:18px 0 8px}
+.cor p{margin:0;font-weight:750;color:rgba(255,255,255,.92)}
+.apps{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.apps span{background:#eef6f0;border:1px solid var(--linha);border-radius:999px;padding:9px 14px;font-weight:850;color:#315442}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:passo}
+.passo{background:#fff;border-radius:var(--raio);padding:28px;border:1px solid var(--linha)}
+.passo:before{counter-increment:passo;content:counter(passo);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--escuro);color:#fff;font-weight:950;font-size:20px;margin-bottom:18px}
+.passo h3{margin:0 0 8px;font-size:21px}
+.passo p{margin:0;color:var(--muted)}
+.preco{background:linear-gradient(135deg,#062e1c,#0b7a3e);color:#fff;border-radius:34px;padding:clamp(28px,5vw,54px);display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center;box-shadow:var(--sombra)}
+.preco h2{margin-top:0}
+.preco p{color:#dff2e6;font-size:18px}
+.valor-plano{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:28px;text-align:center}
+.valor-plano .teste{font-weight:900;color:#ffd166;text-transform:uppercase;letter-spacing:.09em}
+.valor-plano .preco-numero{font-size:64px;font-weight:950;letter-spacing:-.06em;line-height:1;margin:14px 0 4px}
+.valor-plano .preco-numero small{font-size:20px;letter-spacing:0}
+.valor-plano p{font-size:15px;margin:10px 0 20px}
+.indicacao{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.indicacao .card{padding:32px}
+.indicacao .grande{font-size:44px;font-weight:950;letter-spacing:-.05em;color:var(--verde);line-height:1;margin:12px 0}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+details{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:20px 22px}
+summary{cursor:pointer;font-weight:900;font-size:17px}
+details p{color:var(--muted);margin:10px 0 0}
+.final{text-align:center;background:radial-gradient(circle at 50% 0,rgba(255,209,102,.35),transparent 34%),linear-gradient(135deg,#075c31,#0b7a3e);color:#fff;border-radius:34px;padding:clamp(34px,6vw,64px) 24px}
+.final h2{max-width:760px;margin-inline:auto}
+.final p{color:#e2f3e8;font-size:19px;max-width:680px;margin:0 auto 26px}
+footer{padding:34px 0 96px;text-align:center;color:var(--muted);font-size:14px}
+footer strong{color:var(--tinta)}
+.barra-fixa{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;gap:10px;background:rgba(255,255,255,.94);border:1px solid var(--linha);box-shadow:0 16px 40px rgba(6,46,28,.20);border-radius:20px;padding:10px;backdrop-filter:blur(12px)}
+.barra-fixa .btn{flex:1;padding:14px 10px;font-size:15px;border-radius:14px}
+.progresso{height:8px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden;margin-top:14px;display:none}
+.progresso i{display:block;height:100%;width:0;background:#ffd166;transition:width .2s}
+#status{font-weight:800;color:#e8f6ed;min-height:24px;margin:10px 0 0}
+@media(max-width:860px){
+  .hero{padding-top:104px}
+  .hero-grid,.preco,.indicacao{grid-template-columns:1fr}
+  .cards,.cores,.passos,.faq{grid-template-columns:1fr}
+  .telefone{transform:none;margin-top:8px}
+  .topo a.download-topo{display:none}
+  section{padding:54px 0}
+  .barra-fixa{display:flex}
+  .acoes .btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <div class="marca"><span class="logo">KC</span> KmCerto</div>
+    <a class="download-topo" href="#baixar">Baixar grátis</a>
+  </div>
+</header>
+
 <main>
-<div class="card"><h2>Como funciona</h2><p>Quando chega uma corrida ou entrega, o KmCerto lê o valor e a distância na tela e mostra um quadradinho com o <b>R$/km</b> por 10 segundos. Ele só lê, não clica em nada.</p>
-<ul><li>🟢 Verde: R$ 2,00/km ou mais</li><li>🟠 Laranja: de R$ 1,50 a R$ 1,99/km</li><li>🔴 Vermelho: abaixo de R$ 1,50/km</li></ul>
-<p>Funciona com 99, Uber, iFood, BeeDelivery e outros aplicativos de entrega e passageiro.</p>
-<button class="btn" id="baixar">Baixar o aplicativo</button>
-<p id="status"></p>
-<a class="btn btn2" href="https://wa.me/5522997966052?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20meu%20teste%20gratuito%20de%203%20dias%20do%20aplicativo%20KmCerto.">Solicitar teste gratuito de 3 dias</a></div>
-<div class="card aviso"><h2>⚠️ Aviso sobre a instalação</h2>
-<p>Como o KmCerto ainda não está na Play Store, o Android pode mostrar um <b>alerta de segurança</b> ao instalar. Isso é normal para qualquer aplicativo instalado fora da Play Store.</p>
-<p>Para instalar, toque em permitir a instalação desta fonte e confirme. Depois, abra o KmCerto e siga os passos na tela para ligar as permissões.</p></div>
-</main><footer>Criado por Hugo da Silva</footer>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="selo"><i></i> Teste grátis por 3 dias</span>
+        <h1>A corrida paga bem? <span class="destaque">Veja em segundos.</span></h1>
+        <p class="lead">Quando a oferta chega, o KmCerto mostra quanto ela paga <strong>por quilômetro</strong>. Sem fazer conta no meio da rua e sem aceitar no escuro.</p>
+        <div class="acoes" id="baixar">
+          <button class="btn btn-principal" id="btnBaixar" type="button">↓ Baixar o KmCerto</button>
+          <button class="btn btn-whats btn-baixar" type="button">Ativar teste grátis</button>
+        </div>
+        <div class="progresso" id="progresso"><i id="progressoBarra"></i></div>
+        <p id="status" aria-live="polite"></p>
+        <div class="micro">
+          <span>Só lê a tela</span>
+          <span>Não aceita corrida por você</span>
+          <span>Feito para Android</span>
+        </div>
+      </div>
+
+      <div class="telefone" aria-label="Exemplo de oferta com o valor por quilômetro calculado pelo KmCerto">
+        <div class="tela">
+          <div class="tela-topo"><span>NOVA OFERTA</span><span>AGORA</span></div>
+          <div class="oferta">
+            <div class="app">Entrega</div>
+            <div class="valor">R$ 18,50</div>
+            <div class="dist">7,4 km até a entrega</div>
+            <div class="rota"></div>
+            <div class="overlay">
+              <small>KmCerto</small>
+              <strong>R$ 2,50/km</strong>
+            </div>
+          </div>
+          <div class="legenda-cores">
+            <span><i class="ponto" style="background:#12a150"></i>Boa</span>
+            <span><i class="ponto" style="background:#f97316"></i>Analise</span>
+            <span><i class="ponto" style="background:#dc2626"></i>Ruim</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="titulo">
+        <div class="kicker">Direto ao ponto</div>
+        <h2>Você decide com o número na tela.</h2>
+        <p>O valor total sozinho engana. O KmCerto mostra quanto cada quilômetro realmente paga.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icone">÷</div>
+          <h3>Sem fazer conta</h3>
+          <p>Valor e distância viram R$/km automaticamente, bem na hora em que a oferta aparece.</p>
+        </article>
+        <article class="card">
+          <div class="icone">◎</div>
+          <h3>Evite corrida ruim</h3>
+          <p>A cor do quadradinho ajuda você a perceber rápido se vale a pena ou se é melhor esperar.</p>
+        </article>
+        <article class="card">
+          <div class="icone">▣</div>
+          <h3>Por cima dos apps</h3>
+          <p>O resultado aparece por alguns segundos sobre a oferta, sem tirar você do aplicativo de entrega.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="decisao">
+    <div class="wrap">
+      <div class="titulo centro">
+        <div class="kicker">Leitura rápida</div>
+        <h2>Verde, laranja ou vermelho.</h2>
+        <p>Uma olhada e você já sabe como está a oferta.</p>
+      </div>
+      <div class="cores">
+        <article class="cor verde">
+          <div class="faixa">Verde</div>
+          <div><div class="numero">R$ 2,00+</div><p>por km. Oferta boa.</p></div>
+        </article>
+        <article class="cor laranja">
+          <div class="faixa">Laranja</div>
+          <div><div class="numero">R$ 1,50+</div><p>por km. Analise a distância e o retorno.</p></div>
+        </article>
+        <article class="cor vermelho">
+          <div class="faixa">Vermelho</div>
+          <div><div class="numero">Abaixo de R$ 1,50</div><p>por km. Pense duas vezes.</p></div>
+        </article>
+      </div>
+      <div class="apps" aria-label="Aplicativos compatíveis">
+        <span>99</span><span>Uber</span><span>iFood</span><span>BeeDelivery</span>
+        <span>Rappi</span><span>Loggi</span><span>Lalamove</span><span>inDrive</span>
+        <span>e outros apps de entrega e passageiro</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="titulo">
+        <div class="kicker">Comece em minutos</div>
+        <h2>Baixou, ativou, rodou.</h2>
+      </div>
+      <div class="passos">
+        <article class="passo">
+          <h3>Baixe o aplicativo</h3>
+          <p>Instale o KmCerto no seu Android e abra o aplicativo.</p>
+        </article>
+        <article class="passo">
+          <h3>Ative seu teste</h3>
+          <p>Abra o KmCerto e toque em “Ativar teste grátis”. Libera na hora, uma vez por aparelho.</p>
+        </article>
+        <article class="passo">
+          <h3>Veja o R$/km</h3>
+          <p>Ligue as permissões indicadas na tela e receba suas ofertas normalmente.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="preco">
+        <div>
+          <div class="kicker" style="color:#ffd166">Preço simples</div>
+          <h2>Teste primeiro. Depois, só R$ 7 por mês.</h2>
+          <p>Sem mensalidade escondida e sem compromisso. Use os 3 dias grátis, veja o KmCerto trabalhando nas suas ofertas e só continue se fizer sentido para você.</p>
+        </div>
+        <div class="valor-plano">
+          <div class="teste">3 dias grátis</div>
+          <div class="preco-numero">R$ 7<small>/mês</small></div>
+          <p>Depois do teste, se você quiser continuar.</p>
+          <button class="btn btn-principal btn-baixar" type="button">Baixar agora</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="titulo">
+        <div class="kicker">Indique e ganhe</div>
+        <h2>Chamou os parceiros, ganhou também.</h2>
+      </div>
+      <div class="indicacao">
+        <article class="card">
+          <h3>Para quem indica</h3>
+          <div class="grande">R$ 30 no Pix</div>
+          <p>Complete 5 indicações que ativarem o primeiro mês e escolha <strong>R$ 30 no Pix</strong> ou <strong>14 dias grátis</strong>.</p>
+        </article>
+        <article class="card">
+          <h3>Para quem foi indicado</h3>
+          <div class="grande">+2 dias</div>
+          <p>Seu amigo testa grátis por 3 dias e ainda ganha <strong>mais 2 dias</strong> ao ativar o plano.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="titulo">
+        <div class="kicker">Perguntas rápidas</div>
+        <h2>Sem enrolação.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>O KmCerto aceita corrida por mim?</summary>
+          <p>Não. Ele só lê o valor e a distância que já estão na tela e mostra o R$/km. Quem aceita ou recusa é você.</p>
+        </details>
+        <details>
+          <summary>Como funciona o teste grátis?</summary>
+          <p>Baixe o aplicativo, abra e toque em “Ativar teste grátis”. Seus 3 dias são liberados na hora, uma única vez neste aparelho.</p>
+        </details>
+        <details>
+          <summary>Por que o Android mostra um alerta ao instalar?</summary>
+          <p>Porque o KmCerto ainda não está na Play Store. Esse alerta é normal em aplicativos instalados fora dela. Permita a instalação desta fonte e confirme para continuar.</p>
+        </details>
+        <details>
+          <summary>Funciona em quais celulares?</summary>
+          <p>O KmCerto foi feito para Android. Depois de instalar, o próprio aplicativo mostra os passos para ligar as permissões necessárias.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="final">
+        <h2>Na próxima oferta, saiba quanto ela paga por km.</h2>
+        <p>Baixe o KmCerto, ative seus 3 dias grátis e teste nas suas próximas corridas.</p>
+        <div class="acoes" style="justify-content:center;margin-bottom:0">
+          <button class="btn btn-principal btn-baixar" type="button">↓ Baixar o KmCerto</button>
+          <button class="btn btn-claro btn-baixar" type="button">Ativar teste grátis</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>KmCerto</strong><br>
+  Criado por Hugo da Silva
+</footer>
+
+<div class="barra-fixa">
+  <button class="btn btn-principal btn-baixar" type="button">Baixar grátis</button>
+  <button class="btn btn-whats btn-baixar" type="button">Teste de 3 dias</button>
+</div>
+
 <script>
-document.getElementById('baixar').onclick=async()=>{
- const st=document.getElementById('status'); st.textContent='Preparando download...';
- try{
-  const v=await (await fetch('versao.json?t='+Date.now())).json();
-  const partes=new Array(v.apkUrls.length); let feitas=0;
-  await Promise.all(v.apkUrls.map(async(u,i)=>{partes[i]=await (await fetch(u)).text(); st.textContent='Baixando... '+Math.round(++feitas*100/v.apkUrls.length)+'%';}));
-  const bin=atob(partes.join('').replace(/\s/g,'')); const bytes=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  a.download='KmCerto.apk'; a.click(); st.textContent='Download iniciado. Abra o arquivo para instalar.';
- }catch(e){st.textContent='Não consegui baixar agora. Confira a internet e tente de novo.';}
-};
-</script></body></html>
+const statusEl=document.getElementById('status');
+const progresso=document.getElementById('progresso');
+const progressoBarra=document.getElementById('progressoBarra');
+let baixando=false;
+
+async function baixarKmCerto(){
+  if(baixando)return;
+  baixando=true;
+  const botoes=document.querySelectorAll('#btnBaixar,.btn-baixar');
+  botoes.forEach(b=>{b.disabled=true;b.dataset.texto=b.textContent;b.textContent='Preparando...';});
+  progresso.style.display='block';
+  progressoBarra.style.width='0%';
+  statusEl.textContent='Preparando download...';
+  try{
+    const resposta=await fetch('versao.json?t='+Date.now());
+    if(!resposta.ok)throw new Error('versao');
+    const v=await resposta.json();
+    if(!Array.isArray(v.apkUrls)||!v.apkUrls.length)throw new Error('urls');
+    const partes=new Array(v.apkUrls.length);
+    let feitas=0;
+    await Promise.all(v.apkUrls.map(async(url,i)=>{
+      const r=await fetch(url);
+      if(!r.ok)throw new Error('parte');
+      partes[i]=await r.text();
+      feitas++;
+      const pct=Math.round(feitas*100/v.apkUrls.length);
+      progressoBarra.style.width=pct+'%';
+      statusEl.textContent='Baixando o KmCerto... '+pct+'%';
+    }));
+    const bin=atob(partes.join('').replace(/\s/g,''));
+    const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+    a.download='KmCerto.apk';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    statusEl.textContent='Download iniciado. Abra o arquivo KmCerto.apk para instalar.';
+  }catch(e){
+    statusEl.textContent='Não consegui baixar agora. Confira a internet e tente de novo.';
+  }finally{
+    baixando=false;
+    botoes.forEach(b=>{b.disabled=false;b.textContent=b.dataset.texto;});
+    setTimeout(()=>{progresso.style.display='none';},2500);
+  }
+}
+document.querySelectorAll('#btnBaixar,.btn-baixar').forEach(b=>b.addEventListener('click',baixarKmCerto));
+</script>
+</body>
+</html>
