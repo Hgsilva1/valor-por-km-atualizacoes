@@ -1,7 +1,7 @@
 {
   "versionCode": 60,
   "versionName": "7.6",
-  "partes": [
+  "apkUrls": [
     "https://raw.githubusercontent.com/kmcerto/kmcerto/main/valor-por-km-v76.apk.b64.parte001",
     "https://raw.githubusercontent.com/kmcerto/kmcerto/main/valor-por-km-v76.apk.b64.parte002",
     "https://raw.githubusercontent.com/kmcerto/kmcerto/main/valor-por-km-v76.apk.b64.parte003",
