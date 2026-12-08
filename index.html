@@ -34,7 +34,7 @@ a{color:inherit}
 .topo a.download-topo{text-decoration:none;font-weight:800;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:10px 16px;border-radius:999px;backdrop-filter:blur(8px)}
 .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 15%,rgba(255,176,32,.32),transparent 28%),radial-gradient(circle at 10% 90%,rgba(18,161,80,.5),transparent 34%),linear-gradient(135deg,#052d1b 0%,#075c31 58%,#0b7a3e 100%);color:#fff;padding:118px 0 72px}
 .hero:before{content:"";position:absolute;inset:auto -10% -120px;height:230px;background:rgba(255,255,255,.07);transform:rotate(-4deg);border-radius:50%}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr;gap:54px;align-items:center}
 .selo{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 13px;font-weight:800;font-size:14px}
 .selo i{width:9px;height:9px;border-radius:50%;background:#35e07a;box-shadow:0 0 0 5px rgba(53,224,122,.18)}
 h1{font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-.055em;margin:22px 0 18px;max-width:680px}
@@ -104,7 +104,7 @@ h2{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.045em;margin
 .indicacao{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .indicacao .card{padding:32px}
 .indicacao .grande{font-size:44px;font-weight:950;letter-spacing:-.05em;color:var(--verde);line-height:1;margin:12px 0}
-.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.faq{display:grid;grid-template-columns:1fr;gap:14px}.alerta-img{display:block;width:min(340px,100%);margin:18px auto 4px;border-radius:18px}.resumo{display:grid;gap:14px}.resumo .card{padding:22px 24px}
 details{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:20px 22px}
 summary{cursor:pointer;font-weight:900;font-size:17px}
 details p{color:var(--muted);margin:10px 0 0}
@@ -146,114 +146,23 @@ footer strong{color:var(--tinta)}
         <h1>A corrida paga bem? <span class="destaque">Veja em segundos.</span></h1>
         <p class="lead">Quando a oferta chega, o KmCerto mostra quanto ela paga <strong>por quilômetro</strong>. Sem fazer conta no meio da rua e sem aceitar no escuro.</p>
         <div class="acoes" id="baixar">
-          <button class="btn btn-principal" id="btnBaixar" type="button">↓ Baixar o KmCerto</button>
-          <button class="btn btn-whats btn-baixar" type="button">Baixar grátis</button>
+          <button class="btn btn-principal" id="btnBaixar" type="button">↓ Baixar o KmCerto grátis</button>
         </div>
         <div class="progresso" id="progresso"><i id="progressoBarra"></i></div>
         <p id="status" aria-live="polite"></p>
         <div class="micro">
-          <span>Só lê a tela</span>
-          <span>Não aceita corrida por você</span>
-          <span>Feito para Android</span>
-          <span>Sem propagandas</span>
+          <span>99 • Uber • iFood • BeeDelivery e outros</span>
         </div>
       </div>
 
-      <div class="telefone" aria-label="Exemplo de oferta com o valor por quilômetro calculado pelo KmCerto">
-        <div class="tela">
-          <div class="tela-topo"><span>NOVA OFERTA</span><span>AGORA</span></div>
-          <div class="oferta">
-            <div class="app">Entrega</div>
-            <div class="valor">R$ 18,50</div>
-            <div class="dist">7,4 km até a entrega</div>
-            <div class="rota"></div>
-            <div class="overlay">
-              <small>KmCerto</small>
-              <strong>R$ 2,50/km</strong>
-            </div>
-          </div>
-          <div class="legenda-cores">
-            <span><i class="ponto" style="background:#12a150"></i>Boa</span>
-            <span><i class="ponto" style="background:#f97316"></i>Analise</span>
-            <span><i class="ponto" style="background:#dc2626"></i>Ruim</span>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 
   <section>
-    <div class="wrap">
-      <div class="titulo">
-        <div class="kicker">Direto ao ponto</div>
-        <h2>Você decide com o número na tela.</h2>
-        <p>O valor total sozinho engana. O KmCerto mostra quanto cada quilômetro realmente paga.</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <div class="icone">÷</div>
-          <h3>Sem fazer conta</h3>
-          <p>Valor e distância viram R$/km automaticamente, bem na hora em que a oferta aparece.</p>
-        </article>
-        <article class="card">
-          <div class="icone">◎</div>
-          <h3>Evite corrida ruim</h3>
-          <p>A cor do quadradinho ajuda você a perceber rápido se vale a pena ou se é melhor esperar.</p>
-        </article>
-        <article class="card">
-          <div class="icone">▣</div>
-          <h3>Por cima dos apps</h3>
-          <p>O resultado aparece por alguns segundos sobre a oferta, sem tirar você do aplicativo de entrega.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="decisao">
-    <div class="wrap">
-      <div class="titulo centro">
-        <div class="kicker">Leitura rápida</div>
-        <h2>Verde, laranja ou vermelho.</h2>
-        <p>Uma olhada e você já sabe como está a oferta.</p>
-      </div>
-      <div class="cores">
-        <article class="cor verde">
-          <div class="faixa">Verde</div>
-          <div><div class="numero">R$ 2,00+</div><p>por km. Oferta boa.</p></div>
-        </article>
-        <article class="cor laranja">
-          <div class="faixa">Laranja</div>
-          <div><div class="numero">R$ 1,50+</div><p>por km. Analise a distância e o retorno.</p></div>
-        </article>
-        <article class="cor vermelho">
-          <div class="faixa">Vermelho</div>
-          <div><div class="numero">Abaixo de R$ 1,50</div><p>por km. Pense duas vezes.</p></div>
-        </article>
-      </div>
-      <div class="apps" aria-label="Aplicativos compatíveis">
-        <span>99</span><span>Uber</span><span>iFood</span><span>BeeDelivery</span>
-        <span>Rappi</span><span>Loggi</span><span>Lalamove</span><span>inDrive</span>
-        <span>e outros apps de entrega e passageiro</span>
-      </div>
-    </div>
-  </section>
-
-
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="preco">
-        <div>
-          <div class="kicker" style="color:#ffd166">Grátis • Sem propagandas • Ranking semanal</div>
-          <h2>Use sem pagar nada e dispute o topo.</h2>
-          <p>Totalmente grátis e livre de propagandas, sem código de ativação e sem mensalidade. Cada corrida nova analisada vale <strong>1 ponto</strong>; veja os <strong>10 primeiros</strong> e a sua posição. O ranking reinicia toda segunda-feira.</p>
-        </div>
-        <div class="valor-plano">
-          <div class="teste">Totalmente grátis</div>
-          <div class="preco-numero">Grátis</div>
-          <p>Baixe, escolha seu apelido, ligue as permissões e rode.</p>
-          <button class="btn btn-principal btn-baixar" type="button">Baixar agora</button>
-        </div>
-      </div>
+    <div class="wrap resumo">
+      <article class="card"><h3>Sem fazer conta</h3><p>Valor ÷ distância = R$/km na hora.</p></article>
+      <article class="card"><h3>Verde, laranja ou vermelho</h3><p>Você vê rápido se a oferta vale a pena.</p></article>
+      <article class="card"><h3>Ranking semanal</h3><p>Cada corrida analisada vale 1 ponto.</p></article>
     </div>
   </section>
 
@@ -274,7 +183,13 @@ footer strong{color:var(--tinta)}
         </details>
         <details>
           <summary>Por que o Android mostra um alerta ao instalar?</summary>
-          <p>Porque o KmCerto ainda não está na Play Store. Esse alerta é normal em aplicativos instalados fora dela. Permita a instalação desta fonte e confirme para continuar.</p>
+          <p>Porque o KmCerto ainda não está na Play Store. Pode aparecer uma tela parecida com esta:</p>
+          <img class="alerta-img" src="alerta-instalacao.jpg" alt="Tela de alerta do Android ao instalar aplicativo de fonte desconhecida">
+          <p>Esse alerta é normal em aplicativos instalados fora da Play Store. Permita a instalação desta fonte e confirme para continuar.</p>
+        </details>
+        <details>
+          <summary>Funciona em quais celulares?</summary>
+          <p>O KmCerto foi feito para Android. Depois de instalar, o próprio aplicativo mostra os passos para ligar as permissões necessárias.</p>
         </details>
       </div>
     </div>
