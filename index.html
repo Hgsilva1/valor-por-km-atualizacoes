@@ -280,5 +280,28 @@ async function baixarKmCerto(){
 }
 document.querySelectorAll('#btnBaixar,.btn-baixar').forEach(b=>b.addEventListener('click',baixarKmCerto));
 </script>
+
+<script>
+(function(){
+  var origem=new URLSearchParams(location.search).get('origem');
+  if(!origem){var r=document.referrer||'';origem=r.indexOf('instagram')>=0?'instagram':r.indexOf('facebook')>=0?'facebook':r.indexOf('whatsapp')>=0?'whatsapp':'direto';}
+  origem=String(origem).toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,30)||'direto';
+  var token=null;
+  function registrar(tipo){
+    function enviar(){
+      fetch('https://firestore.googleapis.com/v1/projects/kmcerto-82924/databases/(default)/documents/cliquesSite',{
+        method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+        body:JSON.stringify({fields:{tipo:{stringValue:tipo},origem:{stringValue:origem},criadoEm:{timestampValue:new Date().toISOString()}}})
+      }).catch(function(){});
+    }
+    if(token){enviar();return;}
+    fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=AIzaSyBKkFYfpOqUmBn5bSsXGvgnrwvyU40B5wQ',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})
+    }).then(function(r){return r.json();}).then(function(j){token=j.idToken;if(token)enviar();}).catch(function(){});
+  }
+  registrar('visita');
+  document.querySelectorAll('#btnBaixar,.btn-baixar').forEach(function(b){b.addEventListener('click',function(){registrar('download');});});
+})();
+</script>
 </body>
 </html>
