@@ -153,6 +153,18 @@ footer{background:transparent;color:#aacdb4}
 .video-instalacao{margin:26px 0 6px;max-width:340px}
 .video-instalacao p{margin:0 0 12px;font-weight:900;color:#ffd166;font-size:17px}
 .video-instalacao video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#052d1b;border:3px solid rgba(255,255,255,.35);border-radius:24px;box-shadow:0 24px 55px rgba(0,0,0,.35)}
+
+/* Efeito moderno: blocos deslizam dos lados para o centro ao rolar.
+   Sem JavaScript (ou se ele falhar), nada fica escondido: as classes
+   abaixo só são aplicadas pelo script quando ele confirma suporte. */
+html,body{overflow-x:hidden}
+html.reveal-ativo .revelar{opacity:0;transition:opacity .65s ease,transform .65s cubic-bezier(.22,.61,.36,1)}
+html.reveal-ativo .revelar-esq{transform:translateX(-56px)}
+html.reveal-ativo .revelar-dir{transform:translateX(56px)}
+html.reveal-ativo .revelar.revelado{opacity:1;transform:translateX(0)}
+@media (prefers-reduced-motion:reduce){
+  html.reveal-ativo .revelar{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
@@ -341,6 +353,28 @@ document.querySelectorAll('#btnBaixar,.btn-baixar').forEach(b=>b.addEventListene
   }
   registrar('visita');
   document.querySelectorAll('#btnBaixar,.btn-baixar').forEach(function(b){b.addEventListener('click',function(){registrar('download');});});
+})();
+</script>
+<script>
+(function(){
+  try{
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!('IntersectionObserver' in window))return;
+    var alvos=document.querySelectorAll('.selo,h1,.lead,.acoes,.micro,.video-instalacao,.resumo .card,.titulo,.faq details,section article.card,footer');
+    if(!alvos.length)return;
+    alvos.forEach(function(el,i){
+      el.classList.add('revelar',i%2===0?'revelar-esq':'revelar-dir');
+    });
+    document.documentElement.classList.add('reveal-ativo');
+    var obs=new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('revelado');obs.unobserve(e.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    alvos.forEach(function(el){obs.observe(el);});
+  }catch(e){
+    document.documentElement.classList.remove('reveal-ativo');
+  }
 })();
 </script>
 </body>
