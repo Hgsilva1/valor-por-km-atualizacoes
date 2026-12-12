@@ -348,6 +348,13 @@ document.querySelectorAll('#btnBaixar,.btn-baixar').forEach(b=>b.addEventListene
   origem=String(origem).toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,30)||'direto';
   var token=null;
   function registrar(tipo){
+    // Uma vez por sessão: recarregar a página ou tocar de novo no
+    // botão não cria outro documento no servidor (nem infla a conta).
+    try{
+      var chave='kmcerto-'+tipo;
+      if(sessionStorage.getItem(chave))return;
+      sessionStorage.setItem(chave,'1');
+    }catch(e){}
     function enviar(){
       fetch('https://firestore.googleapis.com/v1/projects/kmcerto-82924/databases/(default)/documents/cliquesSite',{
         method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
